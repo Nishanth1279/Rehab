@@ -33,19 +33,19 @@ uint8_t ExerciseConfig_LoadPreset(const char *id, ExerciseConfig_t *config)
     return 0U;
 }
 
-uint8_t ExerciseConfig_ValidatePosture(const ExerciseConfig_t *c,
+uint8_t ExerciseConfig_ValidatePosture(const ExerciseConfig_t *config,
                                        float x, float y, float z)
 {
     float dominant, other1, other2;
-    if (c == NULL) return 0U;
+    if (config == NULL) return 0U;
     x = fabsf(x); y = fabsf(y); z = fabsf(z);
-    if (c->initialAxis == AXIS_X) { dominant=x; other1=y; other2=z; }
-    else if (c->initialAxis == AXIS_Y) { dominant=y; other1=x; other2=z; }
+    if (config->initialAxis == AXIS_X) { dominant=x; other1=y; other2=z; }
+    else if (config->initialAxis == AXIS_Y) { dominant=y; other1=x; other2=z; }
     else { dominant=z; other1=x; other2=y; }
-    return (dominant >= c->initialAxisMinG &&
-            dominant <= c->initialAxisMaxG &&
-            other1 < c->otherAxisMaxG &&
-            other2 < c->otherAxisMaxG) ? 1U : 0U;
+    return (dominant >= config->initialAxisMinG &&
+            dominant <= config->initialAxisMaxG &&
+            other1 < config->otherAxisMaxG &&
+            other2 < config->otherAxisMaxG) ? 1U : 0U;
 }
 
 const char *ExerciseConfig_AxisName(ExerciseAxis_t axis)

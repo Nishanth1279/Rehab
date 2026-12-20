@@ -1,0 +1,21 @@
+------------------------------------------------------------------------------
+                           GCC Code Coverage Report
+Directory: .
+------------------------------------------------------------------------------
+File                                         Lines     Exec  Cover   Missing
+------------------------------------------------------------------------------
+Core/Src/Firmware/board_io.c                    62       62   100%
+Core/Src/Firmware/mpu6500.c                     26       26   100%
+Core/Src/Firmware/power_manager.c               51       51   100%
+Core/Src/Firmware/uart_comm.c                   56       48    85%   106,108,110,113,116-117,120,123
+Core/Src/Firmware/watchdog.c                    14       14   100%
+Core/Src/Software/ble_link.c                    14       14   100%
+Core/Src/Software/exercise_config.c             37       37   100%
+Core/Src/Software/exercise_logic.c              31       31   100%
+Core/Src/Software/sensor_processing.c           35       35   100%
+------------------------------------------------------------------------------
+TOTAL                                          326      318    97%
+------------------------------------------------------------------------------
+lines: 97.5% (318 out of 326)
+functions: 97.9% (46 out of 47)
+branches: 89.2% (157 out of 176)

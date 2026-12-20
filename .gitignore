@@ -1,0 +1,29 @@
+# Build directories
+/build/
+/build-tests/
+/build-codespaces/
+
+# Coverage intermediate files
+*.gcda
+*.gcno
+*.gcov
+
+# Root-level generated coverage reports
+/coverage.*
+
+# CMake temporary files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+
+# Compiled firmware outputs
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+
+# Python cache
+__pycache__/
+*.pyc

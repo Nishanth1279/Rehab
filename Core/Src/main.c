@@ -162,7 +162,10 @@ static void EnterLowPowerAndWait(void)
     PowerManager_EnterStopMode();
     SystemClock_Config();
     MX_I2C1_Init(); MX_I2C2_Init(); MX_UART4_Init();
-    UARTComm_Init();
+   if (UARTComm_Init() != HAL_OK)
+{
+    Error_Handler();
+}
     BoardIO_WakeInput_Init();
     LCD_Init(&hi2c2); LCD_Backlight(1U);
     (void)MPU6500_Init();
@@ -524,7 +527,10 @@ int main(void)
     MX_I2C1_Init();
     MX_I2C2_Init();
     MX_UART4_Init();
-    UARTComm_Init();
+   if (UARTComm_Init() != HAL_OK)
+{
+    Error_Handler();
+}
 
     LCD_Init(&hi2c2);
     LCD_Backlight(1U);
